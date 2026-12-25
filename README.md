@@ -49,7 +49,78 @@ A desktop application built with **Tauri 2**, **Rust**, and a **Python Virtual E
 
 ---
 
-## QUICK START
+## UBUNTU LINUX (22.04 OR NEWER, 64-BIT INTEL/AMD)
+
+### Option A: Install the .deb (recommended)
+
+1. **Download the package.** Sign in to GitHub, open the
+   [Actions page](https://github.com/ntaiko/img-to-svg/actions/workflows/build.yml),
+   open the latest successful run, and download the `img-to-svg-ubuntu-22.04`
+   artifact.
+
+2. **Unzip and install it:**
+   ```bash
+   cd ~/Downloads
+   sudo apt update
+   sudo apt install -y unzip python3 python3-venv
+   unzip img-to-svg-ubuntu-22.04.zip -d img-to-svg
+   sudo apt install -y ./img-to-svg/deb/*.deb
+   ```
+
+3. **Install the Python engine's dependencies** (needed once; without them the
+   app opens but cannot convert images):
+   ```bash
+   sudo python3 -m venv /usr/lib/img-to-svg/_up_/.venv
+   sudo /usr/lib/img-to-svg/_up_/.venv/bin/pip install vtracer==0.6.15 pillow svgwrite
+   ```
+
+4. **Start the app.** Open **img-to-svg** from the applications menu, or run:
+   ```bash
+   app
+   ```
+
+To uninstall:
+```bash
+sudo apt remove img-to-svg
+sudo rm -rf /usr/lib/img-to-svg
+```
+
+### Option B: Run from source
+
+1. **Install the system packages:**
+   ```bash
+   sudo apt update
+   sudo apt install -y git curl wget file build-essential python3 python3-venv \
+     libwebkit2gtk-4.1-dev libxdo-dev libssl-dev \
+     libayatana-appindicator3-dev librsvg2-dev
+   ```
+
+2. **Install Rust** (1.90 or newer):
+   ```bash
+   curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+   . "$HOME/.cargo/env"
+   ```
+
+3. **Install Node.js 22** or newer from [nodejs.org](https://nodejs.org/en/download).
+   Ubuntu's own `nodejs` package may be too old. Check with `node -v`.
+
+4. **Get the code and its dependencies:**
+   ```bash
+   git clone https://github.com/ntaiko/img-to-svg.git
+   cd img-to-svg
+   npm ci
+   python3 -m venv .venv
+   .venv/bin/pip install -r requirements.txt
+   ```
+
+5. **Start the app:**
+   ```bash
+   npm run tauri dev
+   ```
+
+---
+
+## QUICK START (WINDOWS)
 
 ### 1. Launch with One Click
 Double click or run:

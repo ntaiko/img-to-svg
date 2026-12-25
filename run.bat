@@ -13,7 +13,7 @@ IF NOT EXIST ".venv\Scripts\python.exe" (
     py -m venv .venv
     echo [*] Installing dependencies (vtracer, pillow, svgwrite)...
     .\.venv\Scripts\python.exe -m pip install --upgrade pip
-    .\.venv\Scripts\python.exe -m pip install vtracer pillow svgwrite
+    .\.venv\Scripts\python.exe -m pip install vtracer==0.6.15 pillow svgwrite
 ) ELSE (
     echo [OK] Python virtual environment detected (.venv).
 )
