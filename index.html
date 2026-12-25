@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IMG-TO-SVG // ASCII STUDIO</title>
+  <link rel="icon" type="image/png" href="/favicon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="terminal-container">
+    <!-- ASCII LOGO / HEADER -->
+    <header class="ascii-header">
+      <pre class="ascii-banner">
++========================================================================================================+
+|  ___ __  __  ____      _____ ___    ______     ______      ______ _____ _   _ ____ ___ ___             |
+| |_ _|  \/  |/ ___|    |_   _/ _ \  / ___\ \   / / ___|    / / ___|_   _| | | |  _ \_ _/ _ \            |
+|  | || |\/| | |  _ _____ | || | | | \___ \\ \ / / |  _    / /\___ \ | | | | | | | | | | | | |           |
+|  | || |  | | |_| |_____|| || |_| |  ___) |\ V /| |_| |  / /  ___) || | | |_| | |_| | | |_| |           |
+| |___|_|  |_|\____|      |_| \___/  |____/  \_/  \____| /_/  |____/ |_|  \___/|____/___|___/            |
+|                                                                                                        |
+|  >> <span id="ascii-subtitle">DESKTOP VECTORIZER // MONOCHROME ASCII EDITION // NO EMOJIS</span>                                       |
++========================================================================================================+
+      </pre>
+      <div class="header-status-line">
+        <span id="sys-status">[SYS: ONLINE]</span>
+        <span id="venv-status">[VENV: DETECTING...]</span>
+        <span id="engine-status">[ENGINE: PYTHON + VTRACER + PIL]</span>
+        <span id="theme-status">[PALETTE: BLACK &amp; WHITE]</span>
+        <button type="button" class="btn btn-sm btn-lang-toggle" id="lang-toggle-btn">[ GJUHA: SHQIP ]</button>
+      </div>
+    </header>
+
+    <!-- MAIN APP GRID -->
+    <main class="main-grid">
+      <!-- LEFT PANEL: INPUT & CONFIG -->
+      <section class="panel panel-left">
+        <div class="panel-header">
+          <span class="panel-title" id="panel-title-left">+--- [ 01: INPUT &amp; CONTROLS ] --------------------------------------+</span>
+        </div>
+
+        <div class="panel-body">
+          <!-- DROP ZONE -->
+          <div class="drop-zone" id="drop-zone">
+            <input type="file" id="file-input" accept="image/*" class="sr-only">
+            <div class="drop-zone-content">
+              <pre class="ascii-art-box" id="drop-zone-pre">
++------------------------------------------+
+|                                          |
+|   [^] DRAG &amp; DROP IMAGE FILE HERE        |
+|       - OR CLICK TO BROWSE -             |
+|                                          |
+|   FORMATS: PNG, JPG, WEBP, BMP, GIF      |
++------------------------------------------+
+              </pre>
+              <button type="button" class="btn btn-action" id="browse-btn">[ SELECT IMAGE FILE ]</button>
+            </div>
+          </div>
+
+          <!-- INPUT METADATA -->
+          <div class="meta-box" id="input-meta-box">
+            <div class="meta-line"><span class="meta-lbl" id="meta-lbl-name">FILE NAME:</span> <span id="meta-name" class="meta-val">NONE</span></div>
+            <div class="meta-line"><span class="meta-lbl" id="meta-lbl-res">RESOLUTION:</span> <span id="meta-res" class="meta-val">0 x 0 PX</span></div>
+            <div class="meta-line"><span class="meta-lbl" id="meta-lbl-size">FILE SIZE:</span> <span id="meta-size" class="meta-val">0 KB</span></div>
+          </div>
+
+          <!-- INPUT PREVIEW -->
+          <div class="preview-box input-preview-box">
+            <div class="box-label" id="lbl-source-preview">// SOURCE PREVIEW:</div>
+            <div class="canvas-wrapper">
+              <img id="input-preview-img" alt="" class="hidden-element">
+              <div id="input-placeholder" class="placeholder-text">[ NO IMAGE LOADED ]</div>
+            </div>
+          </div>
+
+          <!-- CONFIGURATION CONTROLS -->
+          <div class="controls-section">
+            <div class="presets-section">
+              <div class="presets-label" id="lbl-presets">// USE-CASE PRESETS:</div>
+              <div class="presets-grid">
+                <button type="button" class="btn btn-sm btn-preset active" data-preset="logo">[ LOGO / ICON ]</button>
+                <button type="button" class="btn btn-sm btn-preset" data-preset="smooth">[ SMOOTH CURVES ]</button>
+                <button type="button" class="btn btn-sm btn-preset" data-preset="contrast">[ HIGH CONTRAST ]</button>
+                <button type="button" class="btn btn-sm btn-preset" data-preset="dither">[ RETRO DITHER ]</button>
+                <button type="button" class="btn btn-sm btn-preset" data-preset="sketch">[ LINE SKETCH ]</button>
+              </div>
+            </div>
+
+            <div class="section-title" id="lbl-conversion-mode">+= [ CONVERSION MODE ] ==============================================+</div>
+            
+            <div class="mode-options">
+              <label class="radio-label">
+                <input type="radio" name="conversion-mode" value="bw" checked>
+                <span class="custom-radio">[*]</span>
+                <span class="mode-text" id="mode-text-bw">B&amp;W VECTOR PATHS (VTRACER SILHOUETTE)</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="conversion-mode" value="ascii">
+                <span class="custom-radio">[ ]</span>
+                <span class="mode-text" id="mode-text-ascii">ASCII ART VECTOR (MONOSPACE TEXT SVG)</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="conversion-mode" value="dither">
+                <span class="custom-radio">[ ]</span>
+                <span class="mode-text" id="mode-text-dither">DITHERED RETRO (FLOYD-STEINBERG 1-BIT)</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="conversion-mode" value="edge">
+                <span class="custom-radio">[ ]</span>
+                <span class="mode-text" id="mode-text-edge">CONTOUR LINE ART (EDGE OUTLINE)</span>
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="conversion-mode" value="vector">
+                <span class="custom-radio">[ ]</span>
+                <span class="mode-text" id="mode-text-vector">SMOOTH VECTOR (MULTI-TONE CURVES)</span>
+              </label>
+            </div>
+
+            <!-- DYNAMIC PARAMETERS -->
+            <div class="params-box">
+              <!-- ASCII MODE PARAMS -->
+              <div id="param-group-ascii" class="param-group hidden-element">
+                <div class="control-row">
+                  <label for="ascii-cols" class="ctrl-lbl" id="lbl-ascii-cols">RESOLUTION (CHARS WIDE): <span id="cols-val">100</span></label>
+                  <input type="range" id="ascii-cols" min="40" max="220" step="5" value="100" class="ascii-range">
+                </div>
+                <div class="control-row">
+                  <label for="ascii-charset" class="ctrl-lbl" id="lbl-ascii-charset">ASCII CHARSET:</label>
+                  <select id="ascii-charset" class="ascii-select">
+                    <option value="standard">STANDARD (@%#*+=-:. )</option>
+                    <option value="detailed">DETAILED (70 SYMBOLS)</option>
+                    <option value="blocks">BLOCK ELEMENTS (█▓▒░ )</option>
+                    <option value="binary">BINARY MATRIX (01 )</option>
+                    <option value="minimal">MINIMALIST (#. )</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- THRESHOLD PARAM (FOR BW) -->
+              <div id="param-group-threshold" class="param-group">
+                <div class="control-row">
+                  <div class="ctrl-header-row">
+                    <label for="bw-threshold" class="ctrl-lbl" id="lbl-bw-threshold">B&amp;W THRESHOLD: <span id="threshold-val">128</span></label>
+                    <button type="button" class="btn btn-sm btn-auto-th" id="auto-threshold-btn" title="Calculate optimal threshold automatically via Otsu algorithm">[ AUTO OTSU ]</button>
+                  </div>
+                  <input type="range" id="bw-threshold" min="1" max="254" step="1" value="128" class="ascii-range">
+                </div>
+              </div>
+
+              <!-- CURVE SMOOTHNESS FIDELITY -->
+              <div id="param-group-smoothness" class="param-group">
+                <div class="control-row">
+                  <label for="curve-smoothness" class="ctrl-lbl" id="lbl-curve-smoothness">CURVE SMOOTHNESS / BEZIER FIDELITY:</label>
+                  <select id="curve-smoothness" class="ascii-select">
+                    <option value="ultra_smooth" selected>ULTRA-SMOOTH (LOGOS, CIRCLES &amp; SCRIPT FONTS)</option>
+                    <option value="smooth">SMOOTH (BALANCED SPLINES)</option>
+                    <option value="balanced">STANDARD (BALANCED PRECISION)</option>
+                    <option value="geometric">GEOMETRIC (SHARP / TECHNICAL CORNERS)</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- TRANSPARENCY HANDLING -->
+              <div id="param-group-transparency" class="param-group">
+                <div class="control-row">
+                  <label for="transparency-mode" class="ctrl-lbl" id="lbl-transparency-mode">TRANSPARENCY / ALPHA HANDLING:</label>
+                  <select id="transparency-mode" class="ascii-select">
+                    <option value="auto" selected>AUTO (SMART SUBJECT COMPOSITING)</option>
+                    <option value="alpha_mask">ALPHA SILHOUETTE (PURE LOGO MASK)</option>
+                    <option value="black">COMPOSITE OVER SOLID BLACK</option>
+                    <option value="white">COMPOSITE OVER SOLID WHITE</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- COLOR PRECISION (FOR SMOOTH VECTOR) -->
+              <div id="param-group-color" class="param-group hidden-element">
+                <div class="control-row">
+                  <label for="color-precision" class="ctrl-lbl" id="lbl-color-precision">COLOR PRECISION: <span id="color-prec-val">6</span></label>
+                  <input type="range" id="color-precision" min="2" max="8" step="1" value="6" class="ascii-range">
+                </div>
+              </div>
+
+              <!-- FILTER SPECKLE (NOISE REDUCTION) -->
+              <div id="param-group-speckle" class="param-group">
+                <div class="control-row">
+                  <label for="filter-speckle" class="ctrl-lbl" id="lbl-filter-speckle">SPECKLE FILTER (DENOISE): <span id="speckle-val">4</span></label>
+                  <input type="range" id="filter-speckle" min="1" max="16" step="1" value="4" class="ascii-range">
+                </div>
+              </div>
+
+              <!-- INVERT TOGGLE -->
+              <div class="control-row checkbox-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="invert-check">
+                  <span class="custom-checkbox">[ ]</span>
+                  <span id="lbl-invert">INVERT POLARITY (NEGATIVE)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- ACTION BUTTON -->
+            <button type="button" class="btn btn-primary-convert" id="convert-btn" disabled>
+              [ &gt;&gt;&gt; CONVERT IMAGE TO SVG &lt;&lt;&lt; ]
+            </button>
+
+            <!-- ASCII PROGRESS -->
+            <div id="progress-container" class="progress-box hidden-element">
+              <div class="progress-text" id="progress-status">&gt;&gt; PROCESSING IN VIRTUAL ENVIRONMENT...</div>
+              <div class="ascii-progress-bar" id="progress-bar">[....................] 0%</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT PANEL: SVG OUTPUT & CODE -->
+      <section class="panel panel-right">
+        <div class="panel-header">
+          <span class="panel-title" id="panel-title-right">+--- [ 02: VECTOR SVG RESULT ] -----------------------------------+</span>
+        </div>
+
+        <div class="panel-body">
+          <!-- OUTPUT TABS -->
+          <div class="tabs-bar">
+            <button type="button" class="tab-btn active" id="tab-btn-viewport" data-tab="tab-viewport">[ 1. SVG VIEWPORT ]</button>
+            <button type="button" class="tab-btn" id="tab-btn-code" data-tab="tab-code">[ 2. SVG RAW SOURCE ]</button>
+            <button type="button" class="tab-btn" id="tab-btn-stats" data-tab="tab-stats">[ 3. METRICS &amp; STATS ]</button>
+          </div>
+
+          <!-- TAB CONTENT: VIEWPORT -->
+          <div id="tab-viewport" class="tab-pane active">
+            <div class="svg-viewport-toolbar">
+              <button type="button" class="btn btn-sm" id="zoom-in-btn">[+] ZOOM IN</button>
+              <button type="button" class="btn btn-sm" id="zoom-out-btn">[-] ZOOM OUT</button>
+              <button type="button" class="btn btn-sm" id="zoom-reset-btn">[0] RESET ZOOM</button>
+              <button type="button" class="btn btn-sm" id="toggle-bg-btn">[*] TOGGLE BG</button>
+              <button type="button" class="btn btn-sm" id="compare-btn">[&lt;&gt;] VIEW ORIGINAL</button>
+            </div>
+            
+            <div class="svg-display-area" id="svg-display-area">
+              <div id="svg-container" class="svg-container">
+                <div id="svg-placeholder" class="placeholder-text">
+                  <pre id="svg-placeholder-pre">
++------------------------------------------+
+|                                          |
+|        [ AWAITING CONVERSION ]           |
+|                                          |
+|    1. SELECT OR DROP AN IMAGE            |
+|    2. CHOOSE ASCII OR VECTOR MODE        |
+|    3. CLICK [ CONVERT IMAGE TO SVG ]     |
+|                                          |
++------------------------------------------+
+                  </pre>
+                </div>
+                <div id="svg-render-target" class="svg-render-target"></div>
+                <img id="svg-compare-img" class="svg-compare-img hidden-element" alt="Original Reference" />
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB CONTENT: RAW SVG CODE -->
+          <div id="tab-code" class="tab-pane hidden-element">
+            <div class="code-toolbar">
+              <span id="lbl-code-toolbar">// SVG XML SOURCE VIEW:</span>
+              <button type="button" class="btn btn-sm" id="copy-code-btn">[ COPY XML ]</button>
+            </div>
+            <textarea id="svg-raw-text" class="ascii-textarea" readonly spellcheck="false" placeholder="[ SVG XML will appear here after conversion ]"></textarea>
+          </div>
+
+          <!-- TAB CONTENT: STATS -->
+          <div id="tab-stats" class="tab-pane hidden-element">
+            <div class="stats-container">
+              <pre class="ascii-stats-table" id="stats-table">
++--------------------------------------------------------------+
+| METRIC                       | VALUE                         |
++------------------------------+-------------------------------+
+| STATUS                       | IDLE                          |
+| MODE SELECTED                | ASCII ART VECTOR              |
+| INPUT RESOLUTION             | 0 x 0 PX                      |
+| OUTPUT VECTOR SIZE           | 0 BYTES                       |
+| XML PATH/ELEMENT COUNT       | 0                             |
+| PYTHON VENV STATUS           | READY                         |
+| PROCESSING TIME              | 0 MS                          |
++--------------------------------------------------------------+
+              </pre>
+            </div>
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="action-footer">
+            <button type="button" class="btn btn-action" id="download-svg-btn" disabled>[ DOWNLOAD .SVG ]</button>
+            <button type="button" class="btn btn-action" id="copy-clipboard-btn" disabled>[ COPY TO CLIPBOARD ]</button>
+            <button type="button" class="btn btn-action" id="clear-btn">[ CLEAR ALL ]</button>
+          </div>
+
+          <!-- TERMINAL CONSOLE / LOGS -->
+          <div class="console-box">
+            <div class="console-title" id="lbl-console-title">&gt;&gt;&gt; SYSTEM LOG CONSOLE:</div>
+            <div class="console-output" id="console-output">
+              <div class="log-line">[SYS] System started. Pure monochrome ASCII UI active.</div>
+              <div class="log-line">[SYS] Virtual environment engine initialized (.venv).</div>
+              <div class="log-line">[SYS] Ready for image upload.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
